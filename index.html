@@ -280,7 +280,7 @@ const sponsors=[
  ["Royal Tiger","Award-winning single malt whisky, handcrafted in Goa","https://royaltigerwhisky.com/","royaltigerwhisky.com","sponsor-royal-tiger.webp"],
  ["Babco Foods","Indian food distributor from South Plainfield, NJ, and home of the Anand brand","https://babcofoods.com/","babcofoods.com","sponsor-babco.webp"]
 ];
-document.getElementById('sponsorList').innerHTML=sponsors.map(([n,d,u,l,img])=>`<a class="spc" href="${u}" target="_blank" rel="noopener"><div class="lg">${img?`<img src="${img}" alt="${n} logo" loading="lazy">`:`<b>${n}</b>`}</div><div class="tx"><b>${n}</b>${d?`<span>${d}</span>`:''}<em>${l} ↗</em></div></a>`).join('')+'<div class="sp">More sponsors to be announced</div>';
+document.getElementById('sponsorList').innerHTML=sponsors.map(([n,d,u,l,img])=>`<a class="spc" href="${u}" target="_blank" rel="noopener"><div class="lg">${img?`<img src="${img}" alt="${n} logo" loading="lazy">`:`<b>${n}</b>`}</div><div class="tx"><b>${n}</b>${d?`<span>${d}</span>`:''}<em>${l} ↗</em></div></a>`).join('');
 // ===== END OF EDITABLE CONTENT =====
 
 // String-of-lights divider between sections
