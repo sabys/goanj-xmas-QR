@@ -310,10 +310,8 @@
 
     <section id="pick" hidden>
       <h1>Share your photos</h1>
-      <p class="soft">Pick photos from tonight and they'll go straight to the GoaNJ album. No app or sign-in needed.</p>
+      <p class="soft">Pick your photos from tonight and share them with GoaNJ. We'll put together an album of everyone's photos and share it after the ball.</p>
       <form id="form" onsubmit="return false">
-        <label class="nm" for="name">Your name <span class="soft">(optional)</span></label>
-        <input type="text" id="name" maxlength="40" autocomplete="name" placeholder="So we can credit you">
         <div class="hp" aria-hidden="true"><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
         <input type="file" id="file" accept="image/*" multiple>
         <button class="btn" type="button" id="choose">
@@ -356,7 +354,6 @@
 
     if (!UPLOAD_URL) show('closed'); else show('pick');
 
-    try {$('name').value = localStorage.getItem('goanjName') || '';} catch (e) { }
     $('choose').onclick = () => $('file').click();
     $('more').onclick = () => {show('pick'); $('file').click();};
     $('retry').onclick = () => run(items.filter(it => !it.ok));
@@ -365,7 +362,6 @@
       const files = [...$('file').files].filter(f => !f.type || f.type.startsWith('image/'));
       $('file').value = '';
       if (!files.length) return;
-      try {localStorage.setItem('goanjName', $('name').value.trim());} catch (e) { }
       const extra = files.length - MAX_PHOTOS;
       items = files.slice(0, MAX_PHOTOS).map(f => ({file: f, ok: false, id: Math.random().toString(36).slice(2, 10)}));
       $('grid').innerHTML = items.map((_, i) => `<div class="tile busy" id="t${i}"><em></em></div>`).join('');
@@ -389,7 +385,7 @@
       busy = false;
       const sent = items.filter(it => it.ok).length, missed = items.length - sent;
       if (!missed) {
-        $('donemsg').textContent = `${sent} photo${sent === 1 ? '' : 's'} shared with the GoaNJ album.`;
+        $('donemsg').textContent = `${sent} photo${sent === 1 ? '' : 's'} sent. Watch for the album after the ball.`;
         show('done');
       } else {
         $('msg').textContent = `${sent} of ${items.length} sent · ${missed} didn't go through`;
@@ -412,7 +408,7 @@
           it.tile.style.backgroundImage = `url(${URL.createObjectURL(it.blob)})`;
         }
         const data = await toBase64(it.blob);
-        const payload = JSON.stringify({key: UPLOAD_KEY, id: it.id, name: $('name').value.trim(), website: $('website').value, type: it.blob.type || 'image/jpeg', data});
+        const payload = JSON.stringify({key: UPLOAD_KEY, id: it.id, website: $('website').value, type: it.blob.type || 'image/jpeg', data});
         let lastErr;
         for (let attempt = 0; attempt < 3; attempt++) {
           try {
