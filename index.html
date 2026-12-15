@@ -198,8 +198,16 @@ section{padding:48px 0 8px}
 </div></section>
 
 <style>
-.spons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.sp{height:72px;border:1.5px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:14px;text-align:center;padding:6px}
+.spons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.spc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.spc .lg{height:128px;background:#fff;display:flex;align-items:center;justify-content:center;padding:12px}
+.spc .lg img{max-width:80%;max-height:104px;object-fit:contain}
+.spc .lg b{font:700 22px/1.1 "Playfair Display",serif;color:#8e1316;text-align:center}
+.spc .tx{padding:12px 16px 14px;display:grid;gap:2px}
+.spc .tx b{font-size:16px}
+.spc .tx span{color:var(--soft);font-size:14px}
+.spc .tx em{font-style:normal;color:var(--gold);font-size:14px;font-weight:700;margin-top:4px}
+.sp{height:56px;border:1.5px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:14px;text-align:center;padding:6px}
 .fb{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .fb h3{font:700 21px/1.2 "Playfair Display",serif;margin:0 0 6px}
 .fb p{margin:0 0 14px;color:var(--soft)}
@@ -207,8 +215,8 @@ section{padding:48px 0 8px}
 </style>
 <section id="sponsors"><div class="wrap">
  <div class="head"><svg width="30" height="30" viewBox="0 0 24 24" fill="#c8323c" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg><h2>Sponsors</h2></div>
- <p class="sub">Thank you to our sponsors, the band, our caterer and every volunteer who made tonight happen.</p>
- <div class="spons"><div class="sp">Sponsor to be announced</div><div class="sp">Sponsor to be announced</div><div class="sp">Sponsor to be announced</div><div class="sp">Sponsor to be announced</div></div>
+ <p class="sub">Thank you to our sponsors, members and every volunteer who made tonight happen.</p>
+ <div class="spons" id="sponsorList"></div>
  <div class="fb">
   <h3>Tell us what you thought</h3>
   <p>Had fun tonight? Tell us what made you smile and help us make next year even better.</p>
@@ -258,6 +266,13 @@ const menu=[
 ];
 document.getElementById('menuList').innerHTML=menu.map(([h,groups])=>`<div class="mgrp"><h3>${h}</h3>${groups.map(([t,k,items])=>`${t?`<h4 class="${k}">${k?'<i aria-hidden="true"></i>':''}${t}</h4>`:''}<ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div>`).join('');
 
+// Sponsors: [name, one-line description, link, link label, logo file or ""]
+const sponsors=[
+ ["EZRY Goan Delights","Homemade with love: taste in every bite evocative of home & Goa","https://www.facebook.com/EZRYGoanDelightsNJ/","Visit on Facebook","sponsor-ezry.webp"],
+ ["Royal Tiger","Award-winning single malt whisky, handcrafted in Goa","https://royaltigerwhisky.com/","royaltigerwhisky.com","sponsor-royal-tiger.webp"],
+ ["Babco Foods","Indian food distributor from South Plainfield, NJ, and home of the Anand brand","https://babcofoods.com/","babcofoods.com","sponsor-babco.webp"]
+];
+document.getElementById('sponsorList').innerHTML=sponsors.map(([n,d,u,l,img])=>`<a class="spc" href="${u}" target="_blank" rel="noopener"><div class="lg">${img?`<img src="${img}" alt="${n} logo" loading="lazy">`:`<b>${n}</b>`}</div><div class="tx"><b>${n}</b>${d?`<span>${d}</span>`:''}<em>${l} ↗</em></div></a>`).join('')+'<div class="sp">More sponsors to be announced</div>';
 // ===== END OF EDITABLE CONTENT =====
 
 // String-of-lights divider between sections
