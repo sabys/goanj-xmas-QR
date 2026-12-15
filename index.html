@@ -138,15 +138,19 @@ section{padding:48px 0 8px}
 </div></section>
 
 <style>
-.menu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
-.course{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:16px 0;border-bottom:1px dashed var(--line)}
-.course:last-child{border-bottom:0}
-.course h3{margin:0;font:700 19px/1.2 "Playfair Display",serif}
-.course p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.menu{display:grid;gap:14px}
+.mgrp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 6px}
+.mgrp h3{margin:0 0 4px;font:700 21px/1.2 "Playfair Display",serif;color:var(--gold-ink)}
+.mgrp h4{margin:12px 0 4px;font-size:14px;font-weight:700;color:var(--soft);display:flex;align-items:center;gap:8px}
+.mgrp h4 i{width:12px;height:12px;border:1.5px solid currentColor;border-radius:2px;display:grid;place-items:center;flex:none}
+.mgrp h4 i::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.mgrp h4.nv{color:#ff8a8a}.mgrp h4.v{color:#6fd39a}
+.mgrp ul{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:0 14px}
+.mgrp li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
 </style>
 <section id="menu"><div class="wrap">
  <div class="head"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c8323c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M2 5v6M4 5v6M3 11v9M22 4c-2 2-2 6 0 8v8"/></svg><h2>Dinner menu</h2></div>
- <p class="sub">Appetizers, a grand buffet and dessert.</p>
+ <div style="height:12px"></div>
  <div class="menu" id="menuList"></div>
 </div></section>
 
@@ -239,9 +243,19 @@ document.getElementById('tl').innerHTML=prog.map(([t,w,c])=>`<li style="--b:${c}
 const drinks=[["Goan Granny","Gin with a dash of elderflower and lemon, topped with apple juice and ginger beer","#3f9a6a"],["Palolem Bramble","The bramble twist of bourbon, lemon and blackberry syrup, with fizz","#7b2d6b"],["Susegad Escape","Cashew and coconut vodka cocktail with simple syrup and fizz","#e8c26a"]];
 document.getElementById('drinkList').innerHTML=drinks.map(([n,d,c])=>`<div class="dr" style="--c:${c}"><h3><span class="dot"></span>${n}</h3><p>${d}</p></div>`).join('');
 
-// Menu courses: [heading, description]
-const menu=[["Appetizers","Passed and served during cocktail hour"],["Grand buffet","Mains, sides and breads"],["Dessert","Sweets with tea and coffee"]];
-document.getElementById('menuList').innerHTML=menu.map(([h,p])=>`<div class="course"><div><h3>${h}</h3><p>${p}</p></div><span class="tba">Coming soon</span></div>`).join('');
+// Menu: [course, [[group name, "nv" non-veg / "v" veg / "" none, [dishes]], ...]]
+const menu=[
+ ["Appetizers",[
+   ["Non-veg","nv",["Assorted Chicken","Chilli Chicken","Coriander Chicken"]],
+   ["Vegetarian","v",["Alu Tikka Chat","Dahi Vada","Assorted Pakora","Medu Vada / Sambhar","Chinese Noodles","Idli Fry"]]]],
+ ["Main course",[
+   ["Non-veg","nv",["Chicken Makhni","R.A.P. Chicken","Tandoori Chicken","Fish Fry","Pork Vindaloo"]],
+   ["Vegetarian","v",["Bhindi Masala","Methi Malai Mutter","Rajmah","Saag Paneer","Bundi Raita","Veg Korma"]],
+   ["Rice & bread","",["Chicken Biryani","Jeera Rice","Assorted Naan"]]]],
+ ["Dessert & beverages",[
+   ["","",["Ras Malai","Tutti Frutti","Jalebi / Rabdi","Tea, Coffee, Lassi"]]]]
+];
+document.getElementById('menuList').innerHTML=menu.map(([h,groups])=>`<div class="mgrp"><h3>${h}</h3>${groups.map(([t,k,items])=>`${t?`<h4 class="${k}">${k?'<i aria-hidden="true"></i>':''}${t}</h4>`:''}<ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div>`).join('');
 
 // ===== END OF EDITABLE CONTENT =====
 
