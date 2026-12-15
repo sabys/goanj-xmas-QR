@@ -162,9 +162,9 @@ section{padding:48px 0 8px}
 .prz div{display:grid;gap:1px}
 .prz b{font-size:15px;line-height:1.25}
 .prz span{font-size:13px;color:var(--soft)}
-.prz.top{grid-column:1/-1;background:linear-gradient(135deg,#3a2c0c,#1b3a2c);border-color:var(--gold);padding:16px}
-.prz.top .n{width:48px;height:48px;font-size:18px;background:var(--gold);color:#10261d}
-.prz.top b{font:700 26px/1.1 "Playfair Display",serif;color:var(--gold)}
+.prz.grand{grid-column:1/-1;background:linear-gradient(135deg,#3a2c0c,#1b3a2c);border-color:var(--gold);padding:16px}
+.prz.grand .n{width:48px;height:48px;font-size:18px;background:var(--gold);color:#10261d}
+.prz.grand b{font:700 26px/1.1 "Playfair Display",serif;color:var(--gold)}
 .prz.wide{grid-column:1/-1}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:12px}
 .pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
@@ -273,7 +273,7 @@ document.getElementById('menuList').innerHTML=menu.map(([h,groups])=>`<div class
 
 // Raffle prizes: [place, prize, detail]
 const prizes=[["1st","$1,000 cash prize",""],["2nd","Royal Tiger Whisky","3 bottles · $250 value"],["3rd","Ferns gift hamper",""],["4th","EZRY gift certificate","$100"],["5th","EZRY gift certificate","$100"],["6th","EZRY gift certificate","$100"]];
-document.getElementById('prizeList').innerHTML=prizes.map(([n,p,d],i)=>`<li class="prz${i===0?' top':' wide'}"><span class="n">${n}</span><div><b>${p}</b>${d?`<span>${d}</span>`:''}</div></li>`).join('');
+document.getElementById('prizeList').innerHTML=prizes.map(([n,p,d],i)=>`<li class="prz${i===0?' grand':' wide'}"><span class="n">${n}</span><div><b>${p}</b>${d?`<span>${d}</span>`:''}</div></li>`).join('');
 // Sponsors: [name, one-line description, link, link label, logo file or ""]
 const sponsors=[
  ["EZRY Goan Delights","Homemade with love: taste in every bite evocative of home & Goa","https://www.facebook.com/EZRYGoanDelightsNJ/","Visit on Facebook","sponsor-ezry.webp"],
