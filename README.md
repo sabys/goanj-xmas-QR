@@ -10,8 +10,13 @@ Guests reach it by scanning the QR code on the table placards.
 ## Files
 
 ```
-index.html       the whole page
-goanj-logo.png   official GoaNJ logo (header, menu bar, browser tab icon)
+index.html              the whole guide page
+photos.html             guest photo upload page (opened from the Photos section)
+photos-apps-script.gs   Google Apps Script that saves uploaded photos to a Drive folder
+PHOTOS-SETUP.md         step-by-step setup for the photo upload
+goanj-logo.png          official GoaNJ logo (header, menu bar, browser tab icon)
+ornaments.webp          garland image at the top of the guide
+sponsor-*.webp          sponsor logos
 ```
 
 ## Editing content
@@ -22,8 +27,9 @@ Open `index.html`.
   `// ===== EDIT EVENT CONTENT HERE =====` and `// ===== END OF EDITABLE CONTENT =====`.
   Program times shown as `"TBA"` display a "Time TBA" tag.
 - **Raffle prizes, novelties, sponsors:** search for `to be announced` and replace the text.
-- **Photo upload / feedback links:** search for `coming soon`. Replace `href="#photos"` /
-  `href="#sponsors"` with the real link, remove `aria-disabled="true"`, and change the button text.
+- **Photo upload:** see `PHOTOS-SETUP.md`. The only setting is `UPLOAD_URL` at the top of `photos.html`.
+- **Feedback link:** search for `coming soon`. Replace `href="#sponsors"` with the real link,
+  remove `aria-disabled="true"`, and change the button text.
 - **Payments:** Venmo button links to `https://venmo.com/u/GOANJ8`; the Zelle button copies
   `Goanjcommittee@gmail.com`.
 
@@ -48,7 +54,7 @@ Preview locally by opening `index.html` in a browser (use the browser's phone/re
 
 Point the printed QR code at an address GoaNJ controls, not at GitHub directly:
 
-- `https://www.goanj.com/guide` → set up as a 301 redirect in Wix to the GitHub Pages URL, **or**
+- `https://www.goanj.com/xmas-QR` → set up as a 301 redirect in Wix to the GitHub Pages URL, **or**
 - `guide.goanj.com` → a CNAME DNS record to `<org>.github.io`, plus the custom domain set in
   Settings → Pages.
 

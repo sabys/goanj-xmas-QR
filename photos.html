@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Share your photos · GoaNJ Christmas Ball 2026</title>
+  <link rel="icon" type="image/png" href="goanj-logo.png">
+  <meta name="theme-color" content="#0e3b2e">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <script>
+    /* ===== SETTINGS =====
+       UPLOAD_URL: the Web app URL from the Google Apps Script deployment (ends in /exec).
+       Leave it empty and the page shows "Photo sharing opens soon".
+       Moving to the GoaNJ Google account later = deploy the script there and paste the new URL here. */
+    const UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwQ4OqnnIKAy7s_ZySQj94j24MsogIS0n9V6XJceUWtMDx8bWPPG7c-8ccyDCoK7f9VZw/exec";
+    const UPLOAD_KEY = "goanj-xmas-2026";   // must match UPLOAD_KEY in photos-apps-script.gs
+    const MAX_PHOTOS = 20;                  // per batch
+    const MAX_SIDE = 2048;                // photos are shrunk to this many pixels on the long side
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1f18;
+      --card: #12291f;
+      --ink: #eef3ef;
+      --soft: #a9bab0;
+      --line: #24412f;
+      --pine: #0e3b2e;
+      --pine2: #164f3d;
+      --berry: #ff7a82;
+      --berrybg: #b3242f;
+      --gold: #e8c26a
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 "DM Sans", system-ui, sans-serif
+    }
+
+    .head {
+      background: radial-gradient(120% 90% at 50% 0%, #1d6a50 0%, var(--pine) 60%, #0a2c22 100%);
+      text-align: center;
+      padding: 26px 20px 30px;
+      border-bottom: 2px solid var(--gold)
+    }
+
+    .head img {
+      width: 84px;
+      height: auto;
+      filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)
+    }
+
+    .head .t {
+      font: 400 46px/1 "Great Vibes", cursive;
+      color: var(--gold);
+      margin: 6px 0 2px
+    }
+
+    .head .s {
+      font-size: 14px;
+      color: #f3e7c4;
+      letter-spacing: .03em
+    }
+
+    main {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 22px 18px 40px
+    }
+
+    h1 {
+      font: 700 26px/1.15 "Playfair Display", Georgia, serif;
+      margin: 0 0 6px
+    }
+
+    p {
+      margin: 0 0 14px
+    }
+
+    .soft {
+      color: var(--soft)
+    }
+
+    label.nm {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin: 18px 0 6px
+    }
+
+    input[type=text] {
+      width: 100%;
+      font: 16px "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px
+    }
+
+    input[type=text]:focus {
+      outline: 2px solid var(--gold);
+      outline-offset: 1px
+    }
+
+    .hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 58px;
+      margin-top: 18px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--gold);
+      color: #10261d;
+      font: 700 17px "DM Sans", sans-serif;
+      cursor: pointer;
+      text-decoration: none
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px
+    }
+
+    .btn.alt {
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold)
+    }
+
+    .btn[disabled] {
+      opacity: .55;
+      cursor: default
+    }
+
+    #file {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      width: 1px;
+      height: 1px
+    }
+
+    .status {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line)
+    }
+
+    .status b {
+      display: block;
+      font-size: 17px
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--line);
+      margin-top: 10px;
+      overflow: hidden
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--gold);
+      transition: width .3s
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 14px
+    }
+
+    .tile {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      background: var(--card) center/cover no-repeat;
+      border: 1px solid var(--line);
+      overflow: hidden
+    }
+
+    .tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 31, 24, .55);
+      transition: background .3s
+    }
+
+    .tile.done::after {
+      background: transparent
+    }
+
+    .tile em {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      z-index: 1;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font: 700 14px/1 "DM Sans", sans-serif;
+      font-style: normal
+    }
+
+    .tile.busy em {
+      border: 3px solid rgba(232, 194, 106, .35);
+      border-top-color: var(--gold);
+      animation: spin .8s linear infinite
+    }
+
+    .tile.done em {
+      background: #2f9e5b;
+      color: #fff
+    }
+
+    .tile.fail em {
+      background: var(--berrybg);
+      color: #fff
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .thanks {
+      text-align: center;
+      margin-top: 20px
+    }
+
+    .thanks .big {
+      font: 400 44px/1.1 "Great Vibes", cursive;
+      color: var(--gold)
+    }
+
+    .note {
+      font-size: 14px;
+      color: var(--soft);
+      margin-top: 12px
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 26px;
+      color: var(--gold);
+      text-underline-offset: 3px
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="head">
+    <img src="goanj-logo.png" alt="Goan Association of New Jersey">
+    <div class="t">Christmas Ball</div>
+    <div class="s">Saturday, December 19, 2026</div>
+  </header>
+
+  <main>
+    <section id="closed" hidden>
+      <h1>Capture the magic</h1>
+      <p class="soft">Photo sharing opens on the night of the ball. Check back soon!</p>
+    </section>
+
+    <section id="pick" hidden>
+      <h1>Share your photos</h1>
+      <p class="soft">Pick photos from tonight and they'll go straight to the GoaNJ album. No app or sign-in needed.</p>
+      <form id="form" onsubmit="return false">
+        <label class="nm" for="name">Your name <span class="soft">(optional)</span></label>
+        <input type="text" id="name" maxlength="40" autocomplete="name" placeholder="So we can credit you">
+        <div class="hp" aria-hidden="true"><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+        <input type="file" id="file" accept="image/*" multiple>
+        <button class="btn" type="button" id="choose">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 16V4M7 9l5-5 5 5" />
+            <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+          </svg>
+          Choose photos
+        </button>
+      </form>
+      <p class="note">Up to <span class="maxn">20</span> photos at a time. Photos only, no videos.</p>
+    </section>
+
+    <section id="work" hidden aria-live="polite">
+      <div class="status">
+        <b id="msg">Getting ready…</b>
+        <span class="soft" id="sub">Please keep this page open until it's done.</span>
+        <div class="bar"><i id="barfill"></i></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <button class="btn alt" type="button" id="retry" hidden>Try the missed ones again</button>
+    </section>
+
+    <section id="done" class="thanks" hidden aria-live="polite">
+      <div class="big">Thank you!</div>
+      <p id="donemsg"></p>
+      <button class="btn" type="button" id="more">Share more photos</button>
+    </section>
+
+    <a class="back" href="./#photos">← Back to the guide</a>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const show = (...ids) => ['closed', 'pick', 'work', 'done'].forEach(s => $(s).hidden = !ids.includes(s));
+    document.querySelectorAll('.maxn').forEach(n => n.textContent = MAX_PHOTOS);
+
+    let items = [], busy = false;
+
+    if (!UPLOAD_URL) show('closed'); else show('pick');
+
+    try {$('name').value = localStorage.getItem('goanjName') || '';} catch (e) { }
+    $('choose').onclick = () => $('file').click();
+    $('more').onclick = () => {show('pick'); $('file').click();};
+    $('retry').onclick = () => run(items.filter(it => !it.ok));
+
+    $('file').onchange = () => {
+      const files = [...$('file').files].filter(f => !f.type || f.type.startsWith('image/'));
+      $('file').value = '';
+      if (!files.length) return;
+      try {localStorage.setItem('goanjName', $('name').value.trim());} catch (e) { }
+      const extra = files.length - MAX_PHOTOS;
+      items = files.slice(0, MAX_PHOTOS).map(f => ({file: f, ok: false, id: Math.random().toString(36).slice(2, 10)}));
+      $('grid').innerHTML = items.map((_, i) => `<div class="tile busy" id="t${i}"><em></em></div>`).join('');
+      items.forEach((it, i) => it.tile = $('t' + i));
+      $('sub').textContent = extra > 0
+        ? `Sending the first ${MAX_PHOTOS}. Please keep this page open, then share the other ${extra} after.`
+        : "Please keep this page open until it's done.";
+      show('work');
+      run(items);
+    };
+
+    async function run(list) {
+      busy = true;
+      $('retry').hidden = true;
+      list.forEach(it => {it.tile.className = 'tile busy'; it.tile.querySelector('em').textContent = '';});
+      progress();
+      // Two at a time: quicker than one-by-one, gentle on busy venue Wi-Fi.
+      let next = 0;
+      const worker = async () => {while (next < list.length) await sendOne(list[next++]);};
+      await Promise.all([worker(), worker()]);
+      busy = false;
+      const sent = items.filter(it => it.ok).length, missed = items.length - sent;
+      if (!missed) {
+        $('donemsg').textContent = `${sent} photo${sent === 1 ? '' : 's'} shared with the GoaNJ album.`;
+        show('done');
+      } else {
+        $('msg').textContent = `${sent} of ${items.length} sent · ${missed} didn't go through`;
+        $('sub').textContent = 'This is usually a weak signal. Move closer to the Wi-Fi or try again in a minute.';
+        $('retry').hidden = false;
+      }
+    }
+
+    function progress() {
+      const sent = items.filter(it => it.ok).length;
+      $('msg').textContent = `Sending ${Math.min(sent + 1, items.length)} of ${items.length}…`;
+      $('barfill').style.width = (100 * sent / items.length) + '%';
+    }
+
+    async function sendOne(it) {
+      const em = it.tile.querySelector('em');
+      try {
+        if (!it.blob) {
+          it.blob = await shrink(it.file);
+          it.tile.style.backgroundImage = `url(${URL.createObjectURL(it.blob)})`;
+        }
+        const data = await toBase64(it.blob);
+        const payload = JSON.stringify({key: UPLOAD_KEY, id: it.id, name: $('name').value.trim(), website: $('website').value, type: it.blob.type || 'image/jpeg', data});
+        let lastErr;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            if (attempt) await sleep(1500 * attempt);
+            await post(payload);
+            it.ok = true; it.tile.className = 'tile done'; em.textContent = '✓';
+            progress();
+            return;
+          } catch (e) {lastErr = e; if (e.final) break;}
+        }
+        throw lastErr;
+      } catch (e) {
+        console.warn('Upload failed', it.file.name, e);
+        it.tile.className = 'tile fail'; em.textContent = '!';
+      }
+    }
+
+    async function post(body) {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 90000);
+      try {
+        // A plain-text body keeps this a "simple" request, which Apps Script accepts from any site.
+        const r = await fetch(UPLOAD_URL, {method: 'POST', body, signal: ctl.signal, redirect: 'follow'});
+        const j = await r.json();
+        if (!j.ok) {const err = new Error(j.error || 'Upload refused'); err.final = /only photos|too large|not allowed/i.test(j.error || ''); throw err;}
+      } finally {clearTimeout(timer);}
+    }
+
+    // Shrink to MAX_SIDE on the long side and save as JPEG (~0.5 MB). Keeps uploads fast on venue Wi-Fi.
+    async function shrink(file) {
+      let img, url = URL.createObjectURL(file);
+      try {
+        img = await new Promise((ok, bad) => {const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url;});
+      } catch (e) {
+        URL.revokeObjectURL(url);
+        // This phone can't open the photo format in the browser: send the original if it's a reasonable size.
+        if (file.size <= 12 * 1024 * 1024) return file;
+        throw new Error('Photo could not be read');
+      }
+      const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);   // transparent PNGs get a white background
+      g.drawImage(img, 0, 0, w, h);                    // browsers apply the photo's rotation automatically
+      URL.revokeObjectURL(url);
+      const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.85));
+      c.width = c.height = 0;                          // free the memory on phones
+      if (!blob) throw new Error('Photo could not be resized');
+      return blob;
+    }
+
+    function toBase64(blob) {
+      return new Promise((ok, bad) => {
+        const r = new FileReader();
+        r.onload = () => ok(String(r.result).split(',')[1]);
+        r.onerror = bad;
+        r.readAsDataURL(blob);
+      });
+    }
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    addEventListener('beforeunload', e => {if (busy) {e.preventDefault(); e.returnValue = '';} });
+  </script>
+</body>
+
+</html>
