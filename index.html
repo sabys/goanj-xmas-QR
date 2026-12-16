@@ -238,16 +238,66 @@ section{padding:48px 0 8px}
 .fb{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .fb h3{font:700 21px/1.2 "Playfair Display",serif;margin:0 0 6px}
 .fb p{margin:0 0 14px;color:var(--soft)}
-.fb .btn{background:transparent;color:var(--berry);border:2px solid var(--berry)}
+.fb .btn{width:100%;margin-top:18px}
+.fb .btn[disabled]{opacity:.55;cursor:default}
+.fb fieldset{border:0;margin:0;padding:0;min-width:0}
+.fb legend{padding:0;font-weight:700;font-size:16px;margin-bottom:8px}
+.fb legend small,.fb label.qt small{font-weight:400;color:var(--soft);font-size:13px}
+.fb .q{margin-top:20px}
+.fb .vh{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.stars{display:flex;gap:4px}
+.stars label{cursor:pointer;width:48px;height:48px;display:grid;place-items:center;border-radius:10px}
+.stars svg{width:36px;height:36px;fill:none;stroke:var(--gold);stroke-width:1.5;transition:fill .15s,transform .15s}
+.stars input:focus-visible+svg{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.stars[data-v="1"] label:nth-of-type(-n+1) svg,.stars[data-v="2"] label:nth-of-type(-n+2) svg,.stars[data-v="3"] label:nth-of-type(-n+3) svg,.stars[data-v="4"] label:nth-of-type(-n+4) svg,.stars[data-v="5"] label svg{fill:var(--gold);transform:scale(1.06)}
+.fb .asp{margin-top:18px}
+.asp legend{font-weight:500;font-size:15px;margin-bottom:6px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.chips label{cursor:pointer}
+.chips span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 6px;border:1.5px solid var(--line);border-radius:12px;font-size:13.5px;font-weight:500;line-height:1.15;text-align:center;color:var(--ink);transition:background .15s,border-color .15s}
+.chips input:checked+span{background:var(--gold);border-color:var(--gold);color:#10261d}
+.chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.fb label.qt{display:block;font-weight:700;font-size:16px;margin-bottom:8px}
+.fb textarea{width:100%;box-sizing:border-box;min-height:96px;resize:vertical;font:16px/1.45 "DM Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.fb textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.fb .msg{margin:10px 0 0;min-height:1.2em;font-size:14px;color:var(--berry);text-align:center}
+.fb .thanks{text-align:center;padding:8px 0}
+.fb .thanks .big{font:400 46px/1.1 "Great Vibes",cursive;color:var(--gold)}
+.fb .thanks button{margin-top:10px;background:none;border:0;color:var(--gold);font:700 15px "DM Sans",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 </style>
 <section id="sponsors"><div class="wrap">
  <div class="head"><svg width="30" height="30" viewBox="0 0 24 24" fill="#c8323c" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg><h2>Sponsors</h2></div>
  <p class="sub">Thank you to our sponsors, members and every volunteer who made tonight happen.</p>
  <div class="spons" id="sponsorList"></div>
- <div class="fb">
+ <div class="fb" id="feedback">
   <h3>Tell us what you thought</h3>
-  <p>Had fun tonight? Tell us what made you smile and help us make next year even better.</p>
-  <a class="btn" href="#sponsors" aria-disabled="true">Feedback form coming soon</a>
+  <p>It's completely anonymous and takes about 30 seconds.</p>
+  <form id="fbForm" novalidate>
+   <fieldset class="q">
+    <legend>Overall, how was the night?</legend>
+    <div class="stars" id="fbStars"></div>
+   </fieldset>
+   <fieldset class="q">
+    <legend>How did we do on… <small>(optional)</small></legend>
+    <div id="fbAspects"></div>
+   </fieldset>
+   <fieldset class="q">
+    <legend>Will you join us next year? <small>(optional)</small></legend>
+    <div class="chips" id="fbAgain"></div>
+   </fieldset>
+   <div class="q">
+    <label class="qt" for="fbComment">Anything you'd like the committee to know? <small>(optional)</small></label>
+    <textarea id="fbComment" maxlength="2000" placeholder="What you loved, what we should change…"></textarea>
+   </div>
+   <div class="vh" aria-hidden="true"><input type="text" id="fbWebsite" tabindex="-1" autocomplete="off"></div>
+   <button class="btn" type="submit" id="fbSend">Send feedback</button>
+   <p class="msg" id="fbMsg" role="status"></p>
+  </form>
+  <div class="thanks" id="fbThanks" hidden>
+   <div class="big">Thank you!</div>
+   <p>Your feedback is completely anonymous. It helps us make next year even better.</p>
+   <button type="button" id="fbAgainBtn">Send more feedback</button>
+  </div>
  </div>
 </div></section>
 </main>
@@ -270,6 +320,9 @@ footer p{color:#bcd3c6;font-size:14px;margin:10px 0 0}
 <script>
 {
 // ===== EDIT EVENT CONTENT HERE =====
+// Feedback: the Web app URL of the feedback script (see FEEDBACK-SETUP.md). Empty = "Feedback opens soon".
+const FEEDBACK_URL="https://script.google.com/macros/s/AKfycbxAAKAyjsS0NhwRnjHxQ95cmA6SGLNHAPOaUocGLrKP34qzSyx5DhssXvANQsGFaIDo/exec";
+const FEEDBACK_KEY="goanj-xmas-feedback";   // must match FEEDBACK_KEY in feedback-apps-script.gs
 // Program: [time, what, dot colour]. Use "TBA" until a time is confirmed.
 
 const prog=[["6:00 pm","Doors open · Santa arrives · appetizers & open bar","#c8323c"],["6:30 pm","Children's games","#e8c26a"],["7:15 pm","Welcome & Grand March","#3f9a6a"],["7:30 pm","Live band, first set","#c8323c"],["8:30 pm","DJ & spot prize","#e8c26a"],["8:45 pm","Live band, second set","#3f9a6a"],["9:30 pm","President's speech & Grace","#c8323c"],["10:00 pm","Dinner is served","#e8c26a"],["10:30 pm","Tricky tray winners announced","#3f9a6a"],["10:45 pm","Last call at the bar","#c8323c"],["11:00 pm","Band's final set","#e8c26a"],["12:00 am","Last dance","#3f9a6a"]];
@@ -320,6 +373,42 @@ snow.innerHTML=f;
 
 const zb=document.getElementById('zelle'),zm=document.getElementById('zmsg');
 zb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Goanjcommittee@gmail.com');zm.textContent='Email copied · open your bank app'}catch(e){zm.textContent='Goanjcommittee@gmail.com'}});
+
+// Anonymous feedback card
+{
+  const FB_ASPECTS=['Food','Drinks','Music & dancing','Venue'], FB_CHOICES=['Loved it','It was OK','Needs work'], FB_AGAIN=['Definitely','Maybe','Probably not'];
+  const $=id=>document.getElementById(id);
+  const chip=(name,v)=>`<label><input class="vh" type="radio" name="${name}" value="${v}"><span>${v}</span></label>`;
+  const starSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" stroke-linejoin="round"/></svg>';
+  $('fbStars').innerHTML=[1,2,3,4,5].map(n=>`<label><input class="vh" type="radio" name="stars" value="${n}" aria-label="${n} star${n>1?'s':''}">${starSvg}</label>`).join('');
+  $('fbAspects').innerHTML=FB_ASPECTS.map((a,i)=>`<fieldset class="asp"><legend>${a.replace('&','&amp;')}</legend><div class="chips">${FB_CHOICES.map(c=>chip('asp'+i,c)).join('')}</div></fieldset>`).join('');
+  $('fbAgain').innerHTML=FB_AGAIN.map(c=>chip('again',c)).join('');
+  const form=$('fbForm'), send=$('fbSend'), msg=$('fbMsg'), stars=$('fbStars');
+  form.addEventListener('change',e=>{if(e.target.name==='stars'){stars.dataset.v=e.target.value;msg.textContent=''}});
+  if(!FEEDBACK_URL){send.disabled=true;send.textContent='Feedback opens soon'}
+  const done=()=>{form.hidden=true;$('fbThanks').hidden=false};
+  try{if(localStorage.getItem('goanjFeedback2026'))done()}catch(e){}
+  $('fbAgainBtn').onclick=()=>{form.reset();delete stars.dataset.v;msg.textContent='';$('fbThanks').hidden=true;form.hidden=false};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!FEEDBACK_URL||send.disabled)return;
+    const val=n=>(form.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
+    if(!val('stars')){msg.textContent='Please tap a star rating first.';stars.querySelector('input').focus();return}
+    const ratings={};FB_ASPECTS.forEach((a,i)=>{const v=val('asp'+i);if(v)ratings[a]=v});
+    const body=JSON.stringify({key:FEEDBACK_KEY,stars:Number(val('stars')),ratings,again:val('again'),comment:$('fbComment').value.trim(),website:$('fbWebsite').value});
+    send.disabled=true;send.textContent='Sending…';msg.textContent='';
+    try{
+      const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);
+      const r=await fetch(FEEDBACK_URL,{method:'POST',body,signal:ctl.signal});clearTimeout(t);
+      const j=await r.json();
+      if(!j.ok)throw new Error(j.error||'Not sent');
+      try{localStorage.setItem('goanjFeedback2026','1')}catch(e){}
+      done();
+    }catch(err){
+      msg.textContent="Couldn't send. Check your connection and try again.";
+    }finally{send.disabled=false;send.textContent='Send feedback'}
+  });
+}
 
 const strip=document.getElementById('tabs'), bar=document.querySelector('.top');
 const tabs=[...strip.querySelectorAll('a')];

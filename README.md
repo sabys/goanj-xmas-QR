@@ -14,6 +14,8 @@ index.html              the whole guide page
 photos.html             guest photo upload page (opened from the Photos section)
 photos-apps-script.gs   Google Apps Script that saves uploaded photos to a Drive folder
 PHOTOS-SETUP.md         step-by-step setup for the photo upload
+feedback-apps-script.gs Google Apps Script that saves anonymous feedback to a Google Sheet
+FEEDBACK-SETUP.md       step-by-step setup for the feedback card
 goanj-logo.png          official GoaNJ logo (header, menu bar, browser tab icon)
 ornaments.webp          garland image at the top of the guide
 sponsor-*.webp          sponsor logos
@@ -28,8 +30,7 @@ Open `index.html`.
   Program times shown as `"TBA"` display a "Time TBA" tag.
 - **Raffle prizes, novelties, sponsors:** search for `to be announced` and replace the text.
 - **Photo upload:** see `PHOTOS-SETUP.md`. The only setting is `UPLOAD_URL` at the top of `photos.html`.
-- **Feedback link:** search for `coming soon`. Replace `href="#sponsors"` with the real link,
-  remove `aria-disabled="true"`, and change the button text.
+- **Feedback:** see `FEEDBACK-SETUP.md`. The only setting is `FEEDBACK_URL` in the `EDIT EVENT CONTENT HERE` block of `index.html`.
 - **Payments:** Venmo button links to `https://venmo.com/u/GOANJ8`; the Zelle button copies
   `Goanjcommittee@gmail.com`.
 
