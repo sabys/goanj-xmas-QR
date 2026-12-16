@@ -40,7 +40,7 @@ The page needs one setting: `FEEDBACK_URL`, near the top of the `EDIT EVENT CONT
 
 ## Good to know
 
-- **The thank-you is remembered.** After sending, a phone shows *Thank you!* each time the guide is opened, with a *Send more feedback* link if someone wants to add more.
+- **After sending**, the card shows *Thank you!* with a *Send more feedback* link. Opening or refreshing the guide shows the form again.
 - **Changing the script later:** use **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**. That keeps the same URL.
 - **Closing feedback:** in Apps Script, use **Manage deployments → Archive**. Or set `FEEDBACK_URL=""` in the page.
 - **Moving to the GoaNJ Google account:** make a copy of the Sheet while signed in as GoaNJ (**File → Make a copy**; the script is copied with it). Then repeat steps 3–5 in the copy and paste in the new URL.

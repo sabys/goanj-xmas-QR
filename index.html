@@ -390,7 +390,6 @@ zb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('G
   form.addEventListener('change',e=>{if(e.target.name==='stars'){stars.dataset.v=e.target.value;msg.textContent=''}});
   if(!FEEDBACK_URL){send.disabled=true;send.textContent='Feedback opens soon'}
   const done=()=>{form.hidden=true;$('fbThanks').hidden=false};
-  try{if(localStorage.getItem('goanjFeedback2026'))done()}catch(e){}
   $('fbAgainBtn').onclick=()=>{form.reset();delete stars.dataset.v;msg.textContent='';$('fbThanks').hidden=true;form.hidden=false};
   form.addEventListener('submit',async e=>{
     e.preventDefault();
@@ -405,7 +404,6 @@ zb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('G
       const r=await fetch(FEEDBACK_URL,{method:'POST',body,signal:ctl.signal});clearTimeout(t);
       const j=await r.json();
       if(!j.ok)throw new Error(j.error||'Not sent');
-      try{localStorage.setItem('goanjFeedback2026','1')}catch(e){}
       done();
     }catch(err){
       msg.textContent="Couldn't send. Check your connection and try again.";
