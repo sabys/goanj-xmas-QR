@@ -360,7 +360,7 @@ const FEEDBACK_URL="https://script.google.com/macros/s/AKfycbxAAKAyjsS0NhwRnjHxQ
 const FEEDBACK_KEY="goanj-xmas-feedback";   // must match FEEDBACK_KEY in feedback-apps-script.gs
 // Program: [time, what, dot colour]. Use "TBA" until a time is confirmed.
 
-const prog=[["6:00 pm","Doors open · Santa arrives · appetizers & open bar","#c8323c"],["6:30 pm","Children's games","#e8c26a"],["7:15 pm","Welcome & Grand March","#3f9a6a"],["7:30 pm","Live band, first set","#c8323c"],["8:30 pm","DJ & spot prize","#e8c26a"],["8:45 pm","Live band, second set","#3f9a6a"],["9:30 pm","President's speech & Grace","#c8323c"],["10:00 pm","Dinner is served","#e8c26a"],["10:30 pm","Tricky tray winners announced","#3f9a6a"],["10:45 pm","Last call at the bar","#c8323c"],["11:00 pm","Band's final set","#e8c26a"],["12:00 am","Last dance","#3f9a6a"]];
+const prog=[["6:00 pm","Doors open · Santa arrives · appetizers & open bar","#c8323c"],["6:30 pm","Children's games","#e8c26a"],["7:15 pm","Welcome & Grand March","#3f9a6a"],["7:30 pm","Live band, first set","#c8323c"],["8:30 pm","DJ & spot prize","#e8c26a"],["8:45 pm","Live band, second set","#3f9a6a"],["9:30 pm","President's speech & Grace","#c8323c"],["10:00 pm","Dinner is served","#e8c26a"],["10:30 pm","Raffle draw & prizes awarded","#3f9a6a"],["10:45 pm","Last call at the bar","#c8323c"],["11:00 pm","Band's final set","#e8c26a"],["12:00 am","Last dance","#3f9a6a"]];
 document.getElementById('tl').innerHTML=prog.map(([t,w,c])=>`<li style="--b:${c}">${t==='TBA'?'<span><span class="tba">Time TBA</span></span>':`<b>${t}</b>`}<span>${w}</span></li>`).join('');
 
 // Drinks: [name, description, accent colour]
