@@ -118,11 +118,25 @@ section{padding:48px 0 8px}
 .tl li:last-child{border-bottom:0}
 .tl li::before{content:"";position:absolute;left:-24px;top:17px;width:14px;height:14px;border-radius:50%;background:var(--b,#c8323c);box-shadow:0 0 0 4px var(--bg),0 0 12px var(--b,#c8323c)}
 .tl b{color:var(--berry)}
+.tl strong{color:#fff}
+.lineup{list-style:none;margin:14px 0 18px;padding:6px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.lineup li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.lineup li:last-child{border-bottom:0}
+.li-ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gold);color:var(--gold)}
+.li-ic svg{width:20px;height:20px}
+.lineup li>span:nth-child(2){flex:1;min-width:0;display:grid}
+.lineup small{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.lineup b{font-size:17px;color:var(--ink)}
+.li-ig{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--gold);font-weight:700;font-size:14px;text-underline-offset:3px}
 </style>
 <main>
 <section id="program"><div class="wrap">
  <div class="head"><svg width="30" height="30" viewBox="-24 -24 48 48" aria-hidden="true"><path d="M0 -22 L5.3 -7.3 L20.9 -6.8 L8.6 2.8 L12.9 17.8 L0 9 L-12.9 17.8 L-8.6 2.8 L-20.9 -6.8 L-5.3 -7.3 Z" fill="#c8323c"/></svg><h2>Tonight at a glance</h2></div>
- <div style="height:12px"></div>
+ <ul class="lineup" aria-label="Tonight's lineup">
+  <li><span class="li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span><small>Emcee</small><b>Loviena</b></span></li>
+  <li><span class="li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span><small>Live band</small><b>Prism Dance Band</b></span></li>
+  <li><span class="li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 14v-2a8.5 8.5 0 0 1 17 0v2"/><rect x="2.5" y="13.5" width="5" height="7" rx="2"/><rect x="16.5" y="13.5" width="5" height="7" rx="2"/></svg></span><span><small>DJ</small><b>DJ Gladdy</b></span><a class="li-ig" href="https://www.instagram.com/dj_gladdy/" target="_blank" rel="noopener" aria-label="DJ Gladdy on Instagram">@dj_gladdy</a></li>
+ </ul>
  <ol class="tl" id="tl"></ol>
 </div></section>
 
@@ -378,7 +392,7 @@ const FEEDBACK_URL="https://script.google.com/macros/s/AKfycbxAAKAyjsS0NhwRnjHxQ
 const FEEDBACK_KEY="goanj-xmas-feedback";   // must match FEEDBACK_KEY in feedback-apps-script.gs
 // Program: [time, what, dot colour]. Use "TBA" until a time is confirmed.
 
-const prog=[["6:00 pm","Doors open · Santa arrives · appetizers & open bar","#c8323c"],["6:30 pm","Children's games & prizes","#e8c26a"],["7:15 pm","Welcome & Grand March","#3f9a6a"],["7:30 pm","Live band, first set","#c8323c"],["8:30 pm","DJ & spot prize","#e8c26a"],["8:45 pm","Live band, second set","#3f9a6a"],["9:30 pm","President's speech & Grace","#c8323c"],["10:00 pm","Dinner is served","#e8c26a"],["10:30 pm","Raffle draw & prizes awarded","#3f9a6a"],["10:45 pm","Last call at the bar","#c8323c"],["11:00 pm","Band's final set","#e8c26a"],["12:00 am","Last dance","#3f9a6a"]];
+const prog=[["6:00 pm","Doors open · Santa arrives · appetizers & open bar","#c8323c"],["6:30 pm","Children's games & prizes","#e8c26a"],["7:15 pm","Welcome & Grand March","#3f9a6a"],["7:30 pm","<strong>Prism Dance Band</strong> · first set","#c8323c"],["8:30 pm","<strong>DJ Gladdy</strong> & spot prize","#e8c26a"],["8:45 pm","<strong>Prism Dance Band</strong> · second set","#3f9a6a"],["9:30 pm","President's speech & Grace","#c8323c"],["10:00 pm","Dinner is served","#e8c26a"],["10:30 pm","Raffle draw & prizes awarded","#3f9a6a"],["10:45 pm","Last call at the bar","#c8323c"],["11:00 pm","<strong>Prism Dance Band</strong> · final set","#e8c26a"],["12:00 am","Last dance","#3f9a6a"]];
 document.getElementById('tl').innerHTML=prog.map(([t,w,c])=>`<li style="--b:${c}">${t==='TBA'?'<span><span class="tba">Time TBA</span></span>':`<b>${t}</b>`}<span>${w}</span></li>`).join('');
 
 // Drinks: [name, description, accent colour]
