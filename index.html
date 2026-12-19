@@ -412,7 +412,7 @@ const menu=[
 document.getElementById('menuList').innerHTML=menu.map(([h,groups])=>`<div class="mgrp"><h3>${h}</h3>${groups.map(([t,k,items])=>`${t?`<h4 class="${k}">${k?'<i aria-hidden="true"></i>':''}${t}</h4>`:''}<ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div>`).join('');
 
 // Raffle prizes: [place, prize, detail]
-const prizes=[["1st","$1,000 cash prize",""],["2nd","Royal Tiger Whisky","3 bottles · $160 value"],["3rd","Royal Tiger Whisky","3 bottles · $160 value"],["4th","Ferns gift hamper",""],["5th","EZRY Christmas hamper","$150 value"],["6th","EZRY gift certificate","$100"],["7th","EZRY gift certificate","$100"],["8th","EZRY gift certificate","$100"]];
+const prizes=[["1st","$1,000 cash prize",""],["2nd","Royal Tiger Whisky","3 bottles · $160 value"],["3rd","Royal Tiger Whisky","3 bottles · $160 value"],["4th","EZRY Christmas hamper","$150 value"],["5th","EZRY gift certificate","$100"],["6th","EZRY gift certificate","$100"],["7th","EZRY gift certificate","$100"],["8th","Ferns gift hamper",""]];
 document.getElementById('prizeList').innerHTML=prizes.map(([n,p,d],i)=>`<li class="prz${i===0?' grand':' wide'}"><span class="n">${n}</span><div><b>${p}</b>${d?`<span>${d}</span>`:''}</div></li>`).join('');
 // Sponsors: [name, one-line description, link, link label, logo file or ""]
 const sponsors=[
